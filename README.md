@@ -36,24 +36,28 @@ sudo reboot
 
 A static IP address ensures your server always stays at the same location on your network, which is necessary for port forwarding and consistent NAS access.
 
-Open the network configuration file:
+Since Raspberry Pi OS Bookworm (late 2023), the network is managed by NetworkManager. The old file `/etc/dhcpcd.conf` no longer has any effect.
+
+> Alternative: many routers can always give the Pi the same address ("DHCP reservation"). If you set that up in your router, you can skip this step.
+
+First, find the name of the wired connection (usually `Wired connection 1`):
 
 ```bash
-sudo nano /etc/dhcpcd.conf
+nmcli -g NAME,DEVICE connection show
 
 ```
 
-Add these lines at the bottom of the file. You must adjust the IP addresses to match your specific home router network:
+Set the static address. Replace the connection name if yours is different, and adjust the IP addresses to match your home router network:
 
-```text
-interface eth0
-static ip_address=192.168.x.y/24
-static routers=192.168.x.1
-static domain_name_servers=192.168.x.1 8.8.8.8
+```bash
+sudo nmcli connection modify "Wired connection 1" ipv4.method manual ipv4.addresses 192.168.x.y/24 ipv4.gateway 192.168.x.1 ipv4.dns "192.168.x.1 8.8.8.8"
+sudo nmcli connection up "Wired connection 1"
 
 ```
 
-Save the file, close it, and restart the system.
+If the address changes, your SSH session disconnects. Reconnect with `ssh your-username@192.168.x.y`. Check the result with `ip -4 addr show eth0`.
+
+> On older systems (Bullseye and earlier), the static IP is still set in `/etc/dhcpcd.conf`.
 
 Next, install a firewall to block unauthorized network traffic. You need to open specific ports for SSH, Plex, and Samba to function properly.
 
@@ -256,3 +260,8 @@ Open Windows Explorer. Click inside the address bar at the top, type \your-hostn
 
 To Map a Network Drive:
 Open Windows Explorer. Right-click on This PC on the left sidebar and select Map network drive. Choose an available drive letter like Z. In the Folder box, type \your-hostname.local\Share and check the boxes for Reconnect at sign-in and Connect using different credentials. Click Finish, and enter the nasuser credentials when prompted.
+
+
+## License
+
+This guide is released under the [MIT License](LICENSE).
