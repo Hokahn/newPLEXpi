@@ -1,10 +1,8 @@
-# Raspberry Pi 4 Plex Media Server and NAS (Samba) – Complete Setup Guide
+# Raspberry Pi 4 Plex Media Server and NAS (Samba): setup guide
 
-**A step-by-step guide to turn a Raspberry Pi 4 into a Plex media server and a Windows-compatible NAS** with an external USB hard drive, static IP, firewall (UFW) and Samba file sharing. Works with Raspberry Pi OS Lite (64-bit, Bookworm); all commands can be copied directly.
+This guide turns a Raspberry Pi 4 into a Plex Media Server and a NAS for Windows. You use Raspberry Pi OS Lite (64-bit, Bookworm), an external USB hard drive, a static IP, the UFW firewall and Samba. You can copy all commands directly.
 
-**Contents:** 1. System preparation · 2. Network and security · 3. External hard drive (NTFS, fstab) · 4. Plex Media Server · 5. NAS with Samba · 6. Automatic updates and overclocking · 7. Access from Windows
-
-This guide explains how to set up a Raspberry Pi 4 using Raspberry Pi OS Lite (64-bit). It includes steps for preparing the system, securing the network, mounting a hard drive, and installing both Plex and Samba.
+Steps: 1. System preparation, 2. Network and security, 3. External hard drive (NTFS, fstab), 4. Plex Media Server, 5. NAS with Samba, 6. Automatic updates and overclocking, 7. Access from Windows.
 
 ## 1. System Preparation
 
@@ -38,7 +36,7 @@ sudo reboot
 
 ## 2. Network and Security
 
-A static IP address ensures your server always stays at the same location on your network, which is necessary for port forwarding and consistent NAS access.
+A static IP address keeps your server at the same place in your network. You need it for port forwarding and for stable NAS access.
 
 Since Raspberry Pi OS Bookworm (late 2023), the network is managed by NetworkManager. The old file `/etc/dhcpcd.conf` no longer has any effect.
 
@@ -158,9 +156,9 @@ sudo apt install plexmediaserver -y
 
 ```
 
-Open a web browser on your computer and navigate to [http://192.168.](http://192.168.)x.y:32400/web to finish the setup. When adding media libraries in Plex, point them to the folders inside your mount point, for example /mnt/nas-drive/Movies.
+Open a web browser on your computer and go to `http://192.168.x.y:32400/web` to finish the setup. When you add media libraries in Plex, choose the folders inside your mount point, for example `/mnt/nas-drive/Movies`.
 
-To access your Plex server from outside your home, you must manually specify port 32400 in the Plex web settings. You also need to log into your home router and set up port forwarding for port 32400 pointing to the static IP of your Raspberry Pi.
+To reach your Plex server from outside your home, enter port 32400 manually in the Plex web settings. Then log in to your home router and forward port 32400 to the static IP of your Raspberry Pi.
 
 ## 5. Set up NAS (Samba)
 
@@ -268,22 +266,28 @@ Open Windows Explorer. Right-click on This PC on the left sidebar and select Map
 
 ## Frequently asked questions
 
-**Can a Raspberry Pi 4 run a Plex Media Server?**
+### Can a Raspberry Pi 4 run a Plex Media Server?
+
 Yes, for direct play and light use. It cannot transcode demanding video in real time, so use clients that play your files directly.
 
-**Which Raspberry Pi OS should I use?**
+### Which Raspberry Pi OS should I use?
+
 Raspberry Pi OS Lite (64-bit), as described in step 1. It has no desktop and uses fewer resources.
 
-**How do I use an NTFS hard drive on the Raspberry Pi?**
+### How do I use an NTFS hard drive on the Raspberry Pi?
+
 Install `ntfs-3g`, find the UUID with `blkid`, and add it to `/etc/fstab` (step 3). The drive then mounts automatically at boot.
 
-**How do I open the NAS from Windows?**
+### How do I open the NAS from Windows?
+
 Type `\your-hostname.local` in the Explorer address bar or map the share as a network drive (step 7).
 
-**Why can Plex not see my media files?**
+### Why can Plex not see my media files?
+
 The `plex` user must be allowed to read the drive. Step 5 adds it to the NAS user's group and sets the permissions.
 
-**Is it safe to expose Plex to the internet?**
+### Is it safe to expose Plex to the internet?
+
 Only forward port 32400 if you need remote access, keep the system updated and keep the firewall enabled.
 
 ## License
