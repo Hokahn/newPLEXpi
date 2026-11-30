@@ -1,4 +1,8 @@
-# Complete Guide: Raspberry Pi 4 as a Plex and NAS Server
+# Raspberry Pi 4 Plex Media Server and NAS (Samba) – Complete Setup Guide
+
+**A step-by-step guide to turn a Raspberry Pi 4 into a Plex media server and a Windows-compatible NAS** with an external USB hard drive, static IP, firewall (UFW) and Samba file sharing. Works with Raspberry Pi OS Lite (64-bit, Bookworm); all commands can be copied directly.
+
+**Contents:** 1. System preparation · 2. Network and security · 3. External hard drive (NTFS, fstab) · 4. Plex Media Server · 5. NAS with Samba · 6. Automatic updates and overclocking · 7. Access from Windows
 
 This guide explains how to set up a Raspberry Pi 4 using Raspberry Pi OS Lite (64-bit). It includes steps for preparing the system, securing the network, mounting a hard drive, and installing both Plex and Samba.
 
@@ -262,6 +266,28 @@ To Map a Network Drive:
 Open Windows Explorer. Right-click on This PC on the left sidebar and select Map network drive. Choose an available drive letter like Z. In the Folder box, type \your-hostname.local\Share and check the boxes for Reconnect at sign-in and Connect using different credentials. Click Finish, and enter the nasuser credentials when prompted.
 
 
+## Frequently asked questions
+
+**Can a Raspberry Pi 4 run a Plex Media Server?**
+Yes, for direct play and light use. It cannot transcode demanding video in real time, so use clients that play your files directly.
+
+**Which Raspberry Pi OS should I use?**
+Raspberry Pi OS Lite (64-bit), as described in step 1. It has no desktop and uses fewer resources.
+
+**How do I use an NTFS hard drive on the Raspberry Pi?**
+Install `ntfs-3g`, find the UUID with `blkid`, and add it to `/etc/fstab` (step 3). The drive then mounts automatically at boot.
+
+**How do I open the NAS from Windows?**
+Type `\your-hostname.local` in the Explorer address bar or map the share as a network drive (step 7).
+
+**Why can Plex not see my media files?**
+The `plex` user must be allowed to read the drive. Step 5 adds it to the NAS user's group and sets the permissions.
+
+**Is it safe to expose Plex to the internet?**
+Only forward port 32400 if you need remote access, keep the system updated and keep the firewall enabled.
+
 ## License
 
 This guide is released under the [MIT License](LICENSE).
+
+<sub>Keywords: Raspberry Pi 4 Plex server, Raspberry Pi NAS, Samba on Raspberry Pi, Plex Media Server tutorial, Raspberry Pi OS Lite 64-bit, NTFS external hard drive, UFW firewall, home media server, DIY NAS, Bookworm NetworkManager static IP.</sub>
